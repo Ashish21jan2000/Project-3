@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SG Weather Sentinel - 4-day bootcamp guide</title>
+<style>
+:root{--ink:#16263d;--muted:#55667b;--navy:#0b2545;--blue:#1d5fa8;--teal:#0b7a6f;--line:#d7e0ea;--soft:#f3f6fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#eef2f7;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}
+header{background:linear-gradient(135deg,#0b2545,#1b4b7a);color:#fff;padding:44px max(24px,calc((100vw - 1180px)/2)) 36px}
+header h1{font-size:clamp(1.9rem,4vw,2.9rem);margin:6px 0 12px;line-height:1.15}header p{max-width:880px;color:#d8e6f7;margin:6px 0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.badge{background:#ffffff1f;border:1px solid #ffffff40;border-radius:20px;padding:3px 12px;font-size:.85rem}
+.layout{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:start}
+nav{position:sticky;top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:.92rem}
+nav a{display:block;text-decoration:none;padding:3px 0}nav strong{display:block;margin:8px 0 2px;color:var(--navy)}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3.5vw,32px);margin-bottom:20px;scroll-margin-top:12px}
+h2{color:var(--navy);margin:.1em 0 .5em;font-size:1.6rem}h3{color:#163d67;margin-top:1.5em}
+.kicker{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);background:#e1f4ef;border-radius:20px;padding:2px 11px}
+.notice{background:#fff8e1;border-left:5px solid #d59a09;padding:12px 16px;border-radius:6px;margin:14px 0}
+.tip{background:#eaf4ff;border-left:5px solid #2475bf;padding:12px 16px;border-radius:6px;margin:14px 0}
+.warn{background:#fdecec;border-left:5px solid #c0392b;padding:12px 16px;border-radius:6px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.tile h4{margin:0 0 4px}.tile p{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.flow span{background:#e8f0fa;border:1px solid #c4d6ec;border-radius:8px;padding:6px 10px;font-weight:600;font-size:.9rem}.flow b{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:10px 0}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{background:#f1f5f9}
+.wrap{overflow-x:auto}code{font-family:Consolas,"Courier New",monospace;font-size:.9em}:not(pre)>code{background:#eef3f8;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#13243c;color:#eef4fb;padding:14px 16px;border-radius:8px;overflow:auto;font-size:.84rem;line-height:1.5}
+.formula{background:#eef7f4;border:1px solid #b9ddd2;border-radius:10px;padding:12px 16px;margin:12px 0;font-family:"Cambria Math","Times New Roman",serif;font-size:1.1rem;overflow-x:auto}
+.example{background:#f7f4ff;border:1px solid #d9d0f3;border-radius:10px;padding:12px 16px;margin:12px 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative;margin:5px 0}.checklist li::before{content:"\2610";position:absolute;left:2px;color:var(--teal)}
+details{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:.9rem}
+@media(max-width:860px){.layout{display:block}nav{position:static;margin-bottom:16px}.grid3{grid-template-columns:1fr}}
+@media print{nav{display:none}.layout{display:block}header{background:#fff;color:var(--navy)}header p{color:#333}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker" style="background:#ffffff26;color:#bdf3e6">Student guide &middot; 4-day bootcamp</div>
+  <h1>SG Weather Sentinel</h1>
+  <p>Read Singapore sensor logs, find anomalies with the <strong>z-score</strong>, predict them <strong>30 minutes before they happen</strong> with a <strong>Random Forest</strong>, and send <strong>WhatsApp and Gmail alerts</strong>.</p>
+  <div class="badges"><span class="badge">4 days</span><span class="badge">Python, pandas, scikit-learn, Plotly</span><span class="badge">6 stations &middot; 14 days &middot; 4.2 MB .txt log</span><span class="badge">Tests show your progress</span></div>
+</header>
+<div class="layout">
+<nav>
+  <strong>Start</strong><a href="#mission">Mission</a><a href="#setup">Setup</a><a href="#data">The log file</a>
+  <strong>Plan</strong><a href="#plan">4 days at a glance</a><a href="#day1">Day 1 &middot; Parse &amp; clean</a><a href="#day2">Day 2 &middot; Z-score</a><a href="#day3">Day 3 &middot; Predict</a><a href="#day4">Day 4 &middot; Alerts</a>
+  <strong>Reference</strong><a href="#deliverables">Deliverables &amp; rubric</a><a href="#help">Troubleshooting</a>
+</nav>
+<main>
+<section id="mission">
+  <span class="kicker">Mission</span>
+  <h2>Warn Singapore before the storm arrives</h2>
+  <p>Six weather stations, from <strong>Tuas</strong> in the west to <strong>Changi</strong> in the east, write one line every 10 minutes to a plain text log. A satellite adds cloud-top temperature and lightning. The old alarm system only shouts when the storm is <em>already there</em>. Your team builds a system that warns <strong>30 minutes earlier</strong>.</p>
+  <div class="flow"><span>sg_sensor_logs.txt</span><b>&rarr;</b><span>Day 1: parse &amp; clean</span><b>&rarr;</b><span>Day 2: z-score anomalies</span><b>&rarr;</b><span>Day 3: Random Forest, 30 min ahead</span><b>&rarr;</b><span>Day 4: WhatsApp + Gmail alerts, report</span></div>
+  <div class="notice"><strong>Training data.</strong> Every reading, log line and alert is simulated for this bootcamp. It is not official weather data or a warning from NEA, MSS or DSTA.</div>
+</section>
+
+<section id="setup">
+  <span class="kicker">Before Day 1</span>
+  <h2>Setup (15 minutes)</h2>
+  <pre><code>python -m venv .venv
+.venv\Scripts\Activate.ps1            (macOS/Linux: source .venv/bin/activate)
+python -m pip install -r requirements.txt
+python check_progress.py</code></pre>
+  <p>You should see <code>0/11</code> for Day 1 and <code>Next: TODO: implement parse_line()</code>. Open the notebooks with <code>jupyter lab</code> or VS Code.</p>
+  <h3>How you work every day</h3>
+  <ol><li>Open the day's notebook in <code>notebooks/</code>; it explains the idea and lets you experiment.</li>
+  <li>When it says <em>implement <code>function</code></em>, open the file in <code>src/sentinel/</code>, read the docstring and <code>HINT</code> comments, and replace <code>raise NotImplementedError(...)</code> with your code.</li>
+  <li>Save, re-run the cell, run <code>python check_progress.py</code>.</li></ol>
+  <div class="tip">Behind? Each notebook loads a <strong>checkpoint</strong> from <code>data/checkpoints/</code> when an earlier day is unfinished, so you can always start the next day.</div>
+</section>
+
+<section id="data">
+  <span class="kicker">The data</span>
+  <h2>The log file: <code>data/raw/sg_sensor_logs.txt</code></h2>
+<pre><code>000001 01/11/2026 00:00:00  INFO : source_file recorded Temp: 26.7 C, Humidity: 90 %, Pressure: 1010.2 hPa, Wind: 7.5 km/h, Rain: 0.0 mm. Loc : Tuas, Lat: 1.32 deg N Log : 103.64 deg E
+000002 01/11/2026 00:00:00  INFO : gsat_data_file recorded Cloud top: 6.9 C, Lightning: 0 strikes. Loc : Tuas, Lat: 1.32 deg N Log : 103.64 deg E
+019716 12/11/2026 05:20:00  INFO : gsat_data_file recorded Cloud top: -54.7 C, Lightning: 14 strikes. Loc : Tuas, Lat: 1.32 deg N Log : 103.64 deg E
+019740 12/11/2026 05:30:13  WARNING : source_file detected strong wind gust 52 km/h. Loc : Tuas, Lat: 1.32 deg N Log : 103.64 deg E
+005320 04/11/2026 01:00:13  ERROR : source_file pressure sensor returned invalid value 0.0 hPa. Loc : Paya Lebar, Lat: 1.36 deg N Log : 103.91 deg E
+006170 04/11/2026 12:40:24  CRITICAL : temp_file warning for high air temperature at the surface crossing the threshold 35.0 C, now 35.3 C. Loc : Ang Mo Kio, Lat: 1.37 deg N Log : 103.85 deg E</code></pre>
+  <div class="wrap"><table>
+    <tr><th>Part</th><th>Meaning</th></tr>
+    <tr><td><code>000001</code></td><td>line number</td></tr>
+    <tr><td><code>01/11/2026 00:00:00</code></td><td>date (day/month/year) and time, Singapore time</td></tr>
+    <tr><td>level</td><td>INFO (normal reading) &middot; WARNING &middot; ERROR (sensor or network problem) &middot; CRITICAL (dangerous weather)</td></tr>
+    <tr><td><code>source_file</code></td><td>ground sensors: temperature, humidity, pressure, wind, rain (every 10 min)</td></tr>
+    <tr><td><code>gsat_data_file</code></td><td>satellite: cloud-top temperature (colder = taller storm cloud) and lightning strikes</td></tr>
+    <tr><td><code>temp_file</code></td><td>the temperature probe's own checks</td></tr>
+    <tr><td><code>Loc / Lat / Log</code></td><td>station name, latitude (deg N) and longitude (deg E)</td></tr>
+  </table></div>
+  <p>Stations (west &rarr; east): Tuas, Jurong West, Bukit Timah, Ang Mo Kio, Paya Lebar, Changi. Period: 1-14 Nov 2026 (inter-monsoon). Hidden in the file: thunderstorms, squall lines, hot afternoons, a high-pressure belt - and sensor faults, lost packets, a station outage, a stuck probe and duplicate lines. Full description: <a href="data/README.md">data/README.md</a>.</p>
+</section>
+
+<section id="plan">
+  <span class="kicker">Overview</span>
+  <h2>The four days at a glance</h2>
+  <div class="wrap"><table>
+    <tr><th>Day</th><th>Question</th><th>You build (src/sentinel/)</th><th>Checkpoint</th></tr>
+    <tr><td><a href="#day1">1</a></td><td>Can we read and trust the log?</td><td><code>log_parser.py</code>, <code>cleaning.py</code></td><td>12,096 clean rows (6 stations &times; 2,016 steps)</td></tr>
+    <tr><td><a href="#day2">2</a></td><td>When was the weather abnormal?</td><td><code>anomalies.py</code></td><td>1,033 anomalous readings in 52 episodes</td></tr>
+    <tr><td><a href="#day3">3</a></td><td>Can we see it coming 30 minutes early?</td><td><code>features.py</code>, <code>model.py</code></td><td>Random Forest warns every test storm, ~30 min ahead</td></tr>
+    <tr><td><a href="#day4">4</a></td><td>Who must know, and how?</td><td><code>alerts.py</code></td><td>Alerts in the outbox (or on your phone), report, presentation</td></tr>
+  </table></div>
+</section>
+
+<section id="day1">
+  <span class="kicker">Day 1</span>
+  <h2>Parse the log and clean the data</h2>
+  <div class="wrap"><table>
+    <tr><th>Time</th><th>Activity</th></tr>
+    <tr><td>09:00-09:45</td><td>Kick-off, mission, setup check; read the raw file</td></tr>
+    <tr><td>09:45-11:00</td><td>Regular expressions; <code>parse_line</code>, <code>load_log</code></td></tr>
+    <tr><td>11:15-12:30</td><td><code>extract_readings</code>: text &rarr; numbers with <code>str.extract</code></td></tr>
+    <tr><td>13:30-15:30</td><td>Data detective: duplicates, impossible values, stuck probe, missing readings &rarr; the four cleaning functions</td></tr>
+    <tr><td>15:45-17:00</td><td>Plot two weeks of weather; stand-up</td></tr>
+  </table></div>
+  <h3>Key ideas</h3>
+  <ul>
+    <li><strong>Regular expression</strong>: a pattern for the shape of a line; <code>(?P&lt;name&gt;...)</code> captures a part by name. The pattern is provided; you use it.</li>
+    <li><strong>Sentinel values</strong>: <code>Pressure: 0.0</code>, <code>Humidity: 999</code>, <code>Temp: -99.9</code> are sensor errors &rarr; NaN, never weather.</li>
+    <li><strong>Stuck sensor</strong>: real temperatures change every 10 minutes; 12 identical readings in a row (2 hours) means a stuck probe.</li>
+    <li><strong>Regular grid</strong>: one row per station every 10 minutes, so that "3 rows later" always means "30 minutes later". Gaps up to 20 minutes are filled by drawing a line between neighbours; longer gaps stay empty.</li>
+  </ul>
+  <h3>Checkpoint</h3>
+  <ul class="checklist"><li><code>python check_progress.py --day 1</code> shows 11/11</li><li>24,747 lines parsed, 24,051 readings, 12,096 clean rows</li><li>You can name each kind of data problem and how you fixed it</li></ul>
+</section>
+
+<section id="day2">
+  <span class="kicker">Day 2</span>
+  <h2>Find the anomalies with the z-score</h2>
+  <div class="formula">z = (x &minus; &mu;) / &sigma; &nbsp;&nbsp;&nbsp; anomaly if |z| &ge; 3</div>
+  <p><strong>&mu;</strong> and <strong>&sigma;</strong> are the mean and (sample) standard deviation of <em>each station</em> during the <strong>history period 1-10 Nov</strong>. z says how many standard deviations a reading is from normal; a minus sign means unusually <em>low</em>. For a bell-shaped variable, |z| &ge; 3 happens about 3 times in 1,000 readings.</p>
+  <div class="example"><strong>Worked example.</strong> Tuas wind: &mu; = 9.6 km/h, &sigma; = 5.0. A gust of 52 km/h gives z = (52 &minus; 9.6) / 5.0 = <strong>8.5</strong> &rarr; anomaly. A reading of 15 km/h gives z = 1.1 &rarr; normal.</div>
+  <div class="wrap"><table>
+    <tr><th>Time</th><th>Activity</th></tr>
+    <tr><td>09:00-10:15</td><td>Mean, standard deviation, z by hand; <code>compute_baseline</code>, <code>add_zscores</code></td></tr>
+    <tr><td>10:30-12:00</td><td><code>flag_anomalies</code>: |z| &ge; 3 on temperature, humidity, pressure, wind, rain</td></tr>
+    <tr><td>13:00-14:30</td><td><code>find_episodes</code>; the interactive timeline: storms crossing the island from west to east</td></tr>
+    <tr><td>14:45-16:15</td><td>Compare with the old alarm system; why the hot afternoons are missed</td></tr>
+    <tr><td>16:15-17:00</td><td>Reflection, stand-up</td></tr>
+  </table></div>
+  <h3>Checkpoint</h3>
+  <ul class="checklist"><li>Day 2 tests 5/5</li><li>1,033 anomalous readings, 52 episodes</li><li>You can explain the "staircase" of the 12 Nov squall line and estimate its speed (~40 km/h)</li><li>You can explain why 35 C at 13:00 has only z &asymp; 2.7</li></ul>
+</section>
+
+<section id="day3">
+  <span class="kicker">Day 3</span>
+  <h2>Predict the anomaly 30 minutes before it happens</h2>
+  <p>For every station and every 10-minute step <em>t</em>: <strong>target</strong> = 1 if there is an anomaly at t+10, t+20 or t+30 minutes. <strong>Features</strong> = only what is known at <em>t</em>:</p>
+  <div class="grid3">
+    <div class="tile"><h4>Now</h4><p>the 7 readings</p></div>
+    <div class="tile"><h4>Trends (30 min)</h4><p>change in temperature, humidity, pressure, wind, cloud top; lightning in 30 min; rain in 60 min</p></div>
+    <div class="tile"><h4>Context</h4><p>time of day (sin/cos); anomaly at a station <strong>west</strong> of here in the last hour</p></div>
+  </div>
+  <h3>Random Forest</h3>
+  <p>300 decision trees, each trained on a random sample of rows and features. Each tree votes; the share of "yes" votes is the probability. <code>class_weight="balanced"</code> makes the rare positive rows count more. Train on 1-10 Nov, test on 11-14 Nov: <strong>split by time</strong> - a random split would leak the future, because readings 10 minutes apart are almost identical.</p>
+  <div class="formula">precision = TP / (TP + FP) &nbsp;&nbsp; recall = TP / (TP + FN) &nbsp;&nbsp; F1 = 2&middot;P&middot;R / (P + R)</div>
+  <p>Choose the alert threshold on <strong>validation days (8-10 Nov)</strong>, never on the test days: the lowest threshold that keeps precision &ge; 0.75 is <strong>0.30</strong>.</p>
+  <div class="wrap"><table>
+    <tr><th>Time</th><th>Activity</th></tr>
+    <tr><td>09:00-10:00</td><td>What happens before a storm? (satellite clues); <code>make_target</code></td></tr>
+    <tr><td>10:15-12:00</td><td><code>make_features</code>, <code>add_upstream_feature</code> - and how not to leak the future</td></tr>
+    <tr><td>13:00-14:30</td><td><code>time_split</code>, <code>train_random_forest</code>, <code>evaluate</code>; feature importance</td></tr>
+    <tr><td>14:45-16:15</td><td>Threshold on validation days; lead times; compare with logistic regression and a hand rule</td></tr>
+    <tr><td>16:15-17:00</td><td>Stand-up: what can the model not see?</td></tr>
+  </table></div>
+  <h3>Checkpoint</h3>
+  <ul class="checklist"><li>Day 3 tests 9/9</li><li>Test ROC-AUC &gt; 0.95; at threshold 0.30 the model warns 17 of 17 test episodes, median 30 minutes ahead</li><li>The Random Forest beats the hand rule on precision (0.68 vs 0.24) at similar or better recall</li></ul>
+</section>
+
+<section id="day4">
+  <span class="kicker">Day 4</span>
+  <h2>Send the alerts and present</h2>
+  <div class="wrap"><table>
+    <tr><th>Alert</th><th>When</th><th>Logged as</th></tr>
+    <tr><td>EARLY WARNING</td><td>probability &ge; 0.30</td><td>WARNING</td></tr>
+    <tr><td>ANOMALY</td><td>first anomalous reading of an episode</td><td>CRITICAL</td></tr>
+  </table></div>
+  <p>One alert per station and kind per 60 minutes. Every alert goes to <code>outputs/alerts_outbox.txt</code> and to <code>outputs/alerts_log.txt</code> - in the <strong>same line format as the sensor log</strong>:</p>
+<pre><code>000009 12/11/2026 05:30:00  WARNING : alert_service EARLY WARNING anomaly expected within 30 min: cloud tops cooled 38 C in 30 min; 1 lightning strike in 30 min; storm already reported at a station to the west, probability 0.74 (dry run, written to outbox). Loc : Ang Mo Kio, Lat: 1.37 deg N Log : 103.85 deg E</code></pre>
+  <h3>Gmail and WhatsApp</h3>
+  <ul>
+    <li><strong>Gmail</strong>: turn on 2-Step Verification &rarr; create an <a href="https://myaccount.google.com/apppasswords">App Password</a> &rarr; <code>smtplib.SMTP_SSL("smtp.gmail.com", 465)</code>.</li>
+    <li><strong>WhatsApp</strong>: free <a href="https://www.twilio.com/docs/whatsapp/sandbox">Twilio Sandbox</a> &rarr; from your phone send <code>join &lt;code&gt;</code> to +1 415 523 8886 &rarr; <code>POST</code> to Twilio's Messages API. The sandbox sends one message every 3 seconds; re-join after 3 days.</li>
+    <li>Copy <code>.env.example</code> to <code>.env</code> with <strong>your own</strong> values. <code>python run_pipeline.py --test-alert --live</code> sends one test message.</li>
+  </ul>
+  <div class="warn"><strong>Safety.</strong> Default is <em>dry run</em> - nothing is sent. Never share or commit <code>.env</code>. Only message people who agreed. Live mode sends at most 3 alerts per run. Every message says it is a training exercise.</div>
+  <div class="wrap"><table>
+    <tr><th>Time</th><th>Activity</th></tr>
+    <tr><td>09:00-10:30</td><td><code>should_send</code>, <code>build_alerts</code> (alert fatigue and cooldown)</td></tr>
+    <tr><td>10:45-12:00</td><td><code>format_alert</code>, <code>send_gmail</code>, <code>send_whatsapp</code>; set up Gmail and Twilio</td></tr>
+    <tr><td>13:00-14:00</td><td><code>python run_pipeline.py</code>; read <code>outputs/report.html</code>; one live test alert</td></tr>
+    <tr><td>14:00-15:00</td><td>Write <code>analyst_notes.md</code>; prepare the presentation</td></tr>
+    <tr><td>15:00-17:00</td><td>Presentations (5 min per team) and retrospective</td></tr>
+  </table></div>
+</section>
+
+<section id="deliverables">
+  <span class="kicker">Assessment</span>
+  <h2>Deliverables and rubric</h2>
+  <ul class="checklist">
+    <li>Completed <code>src/sentinel/</code> - <code>python check_progress.py</code> shows <em>done</em> for every day</li>
+    <li><code>outputs/report.html</code>: episode timeline, station dashboard, early-warning results, model comparison, alerts, your notes</li>
+    <li><code>logs/sentinel_pipeline_log.txt</code> and <code>outputs/alerts_log.txt</code> in the sensor-log format</li>
+    <li>A WhatsApp and a Gmail alert (screenshot) or the dry-run outbox</li>
+    <li><code>analyst_notes.md</code> and a 5-minute presentation</li>
+  </ul>
+  <div class="wrap"><table>
+    <tr><th>Area</th><th>Points</th><th>Excellent work shows</th></tr>
+    <tr><td>Parsing and cleaning</td><td>20</td><td>every data problem found, fixed and explained</td></tr>
+    <tr><td>Z-score anomalies</td><td>20</td><td>correct z, episodes; limits (daily cycle) understood</td></tr>
+    <tr><td>30-minute prediction</td><td>25</td><td>no leakage, time split, threshold chosen on validation days, honest comparison</td></tr>
+    <tr><td>Alerts</td><td>15</td><td>clear messages, cooldown, safe handling of credentials</td></tr>
+    <tr><td>Report and presentation</td><td>20</td><td>a clear story with evidence, false alarms and limitations</td></tr>
+  </table></div>
+</section>
+
+<section id="help">
+  <span class="kicker">Help</span>
+  <h2>Troubleshooting</h2>
+  <details><summary>Gmail: "Username and Password not accepted"</summary><p>Use a 16-character <em>App Password</em>, not your normal password. It needs 2-Step Verification. School or work accounts may not allow App Passwords - use a personal Gmail.</p></details>
+  <details><summary>Twilio error 63015 or nothing arrives</summary><p>Your phone has not joined the sandbox (or it expired after 3 days). Send <code>join &lt;code&gt;</code> again. <code>WHATSAPP_TO</code> must be like <code>whatsapp:+6591234567</code>.</p></details>
+  <details><summary><code>ModuleNotFoundError</code></summary><p>Activate <code>.venv</code> and run <code>python -m pip install -r requirements.txt</code>; in VS Code pick the <code>.venv</code> kernel.</p></details>
+  <details><summary>A test fails</summary><p><code>python -m pytest -x -v tests/test_day1_parse_and_clean.py</code> shows the failing assert and its message.</p></details>
+  <details><summary>My numbers differ from the checkpoint</summary><p>Usually the order of the cleaning steps or the time split. Compare with the checkpoint CSV in <code>data/checkpoints/</code>.</p></details>
+</section>
+</main>
+</div>
+<footer>Training material with simulated data. Not affiliated with NEA, MSS or DSTA. Twilio and Gmail are third-party services with their own terms.</footer>
+</body>
+</html>

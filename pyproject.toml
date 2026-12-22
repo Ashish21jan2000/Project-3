@@ -1,0 +1,9 @@
+[project]
+name = "sg-weather-sentinel"
+version = "2.0.0"
+description = "Bootcamp project: z-score anomalies, 30-minute early warnings with Random Forest, and WhatsApp/Gmail alerts from Singapore sensor logs"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
