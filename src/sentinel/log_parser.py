@@ -50,8 +50,20 @@ def parse_line(line: str) -> dict | None:
     #         datetime.strptime(parts["date"] + " " + parts["time"], "%d/%m/%Y %H:%M:%S")
     # HINT 4: return {"seq": int(parts["seq"]), "timestamp": ..., "level": parts["level"], ...,
     #                 "lat": float(parts["lat"]), "lon": float(parts["lon"])}
-    # YOUR CODE HERE
-    raise NotImplementedError("TODO: implement parse_line() in src/sentinel/log_parser.py - follow the HINT comments, then run: python check_progress.py")
+    match = LINE_PATTERN.match(line.strip())
+    if match is None:
+        return None
+    parts = match.groupdict()
+    return {
+        "seq": int(parts["seq"]),
+        "timestamp": datetime.strptime(parts["date"] + " " + parts["time"], "%d/%m/%Y %H:%M:%S"),
+        "level": parts["level"],
+        "source": parts["source"],
+        "message": parts["message"],
+        "location": parts["location"],
+        "lat": float(parts["lat"]),
+        "lon": float(parts["lon"]),
+    }
 
 
 def load_log(path: str | Path) -> pd.DataFrame:
@@ -66,8 +78,13 @@ def load_log(path: str | Path) -> pd.DataFrame:
     #                 if record is not None:
     #                     records.append(record)
     # HINT 2: return pd.DataFrame(records, columns=LOG_COLUMNS)
-    # YOUR CODE HERE
-    raise NotImplementedError("TODO: implement load_log() in src/sentinel/log_parser.py - follow the HINT comments, then run: python check_progress.py")
+    records = []
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            record = parse_line(line)
+            if record is not None:
+                records.append(record)
+    return pd.DataFrame(records, columns=LOG_COLUMNS)
 
 
 def extract_readings(log: pd.DataFrame) -> pd.DataFrame:
@@ -89,5 +106,8 @@ def extract_readings(log: pd.DataFrame) -> pd.DataFrame:
     #         for name, column in READING_NAMES.items():
     #             readings[column] = lines["message"].str.extract(name + r": (-?\d+(?:\.\d+)?)", expand=False).astype(float)
     # HINT 3: return readings.reset_index(drop=True)
-    # YOUR CODE HERE
-    raise NotImplementedError("TODO: implement extract_readings() in src/sentinel/log_parser.py - follow the HINT comments, then run: python check_progress.py")
+    lines = log[(log["level"] == "INFO") & log["message"].str.startswith("recorded")]
+    readings = lines[["timestamp", "location", "source"]].rename(columns={"location": "station"}).copy()
+    for name, column in READING_NAMES.items():
+        readings[column] = lines["message"].str.extract(name + r": (-?\d+(?:\.\d+)?)", expand=False).astype(float)
+    return readings.reset_index(drop=True)
