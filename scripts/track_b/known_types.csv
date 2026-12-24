@@ -1,0 +1,30 @@
+template_no,source,message_type,hand_label,template_text
+1,temp_file,temp_file | detected sudden temperature drop of <n> C in <n> min,WEATHER_EVENT,temp_file detected sudden temperature drop of NUM C in NUM min.
+2,source_file,source_file | detected heavy rain <n> mm in <n> min,WEATHER_EVENT,source_file detected heavy rain NUM mm in NUM min.
+3,source_file,source_file | detected rapid pressure rise of <n> hPa in <n> min,WEATHER_EVENT,source_file detected rapid pressure rise of NUM hPa in NUM min.
+4,source_file,source_file | humidity sensor returned invalid value <n> %,SENSOR_FAULT,source_file humidity sensor returned invalid value NUM %.
+5,source_file,source_file | pressure sensor returned invalid value <n> hPa,SENSOR_FAULT,source_file pressure sensor returned invalid value NUM hPa.
+6,source_file,"source_file | observed critical rainfall <n> mm in <n> min , flash flood risk in the east zone of Singapore",WEATHER_EVENT,"source_file observed critical rainfall NUM mm in NUM min, flash flood risk in the east zone of Singapore."
+7,source_file,"source_file | observed critical rainfall <n> mm in <n> min , flash flood risk in the north-east zone of Singapore",WEATHER_EVENT,"source_file observed critical rainfall NUM mm in NUM min, flash flood risk in the north-east zone of Singapore."
+8,source_file,source_file | observed critical air pressure <n> hPa in the central zone of Singapore,WEATHER_EVENT,source_file observed critical air pressure NUM hPa in the central zone of Singapore.
+9,source_file,source_file | observed critical air pressure <n> hPa in the east zone of Singapore,WEATHER_EVENT,source_file observed critical air pressure NUM hPa in the east zone of Singapore.
+10,source_file,source_file | observed critical air pressure <n> hPa in the north-east zone of Singapore,WEATHER_EVENT,source_file observed critical air pressure NUM hPa in the north-east zone of Singapore.
+11,source_file,source_file | observed critical air pressure <n> hPa in the west zone of Singapore,WEATHER_EVENT,source_file observed critical air pressure NUM hPa in the west zone of Singapore.
+12,source_file,"source_file | station offline , connection timeout",STATION_STATUS,"source_file station offline, connection timeout."
+13,source_file,"source_file | station back online , readings resumed",STATION_STATUS,"source_file station back online, readings resumed."
+14,gsat_data_file,"gsat_data_file | recorded Cloud top : <n> C , Lightning : <n> strikes",READING,"gsat_data_file recorded Cloud top: NUM C, Lightning: NUM strikes."
+15,gsat_data_file,"gsat_data_file | detected lightning activity , <n> strikes within <n> km",WEATHER_EVENT,"gsat_data_file detected lightning activity, NUM strikes within NUM km."
+16,gsat_data_file,"gsat_data_file | observed very cold cloud tops <n> C , thunderstorm cloud overhead",WEATHER_EVENT,"gsat_data_file observed very cold cloud tops NUM C, thunderstorm cloud overhead."
+17,temp_file,temp_file | detected high air temperature <n> C,WEATHER_EVENT,temp_file detected high air temperature NUM C.
+18,temp_file,"temp_file | warning for high air temperature at the surface crossing the threshold <n> C , now <n> C",WEATHER_EVENT,"temp_file warning for high air temperature at the surface crossing the threshold NUM C, now NUM C."
+19,source_file,"source_file | daily self-test passed , all sensors OK",STATION_STATUS,"source_file daily self-test passed, all sensors OK."
+20,gsat_data_file,"gsat_data_file | satellite image delayed , cloud data unavailable",STATION_STATUS,"gsat_data_file satellite image delayed, cloud data unavailable."
+21,gsat_data_file,gsat_data_file | satellite feed restored,STATION_STATUS,gsat_data_file satellite feed restored.
+22,source_file,"source_file | packet lost , no reading received for this <n> minute interval",STATION_STATUS,"source_file packet lost, no reading received for this NUM minute interval."
+23,source_file,"source_file | detected high pressure belt , pressure <n> hPa",WEATHER_EVENT,"source_file detected high pressure belt, pressure NUM hPa."
+24,source_file,"source_file | recorded Temp : <n> C , Humidity : <n> % , Pressure : <n> hPa , Wind : <n> km / h , Rain : <n> mm",READING,"source_file recorded Temp: NUM C, Humidity: NUM %, Pressure: NUM hPa, Wind: NUM km/h, Rain: NUM mm."
+25,source_file,source_file | detected strong wind gust <n> km / h,WEATHER_EVENT,source_file detected strong wind gust NUM km/h.
+26,temp_file,"temp_file | probe replaced by technician , readings normal",STATION_STATUS,"temp_file probe replaced by technician, readings normal."
+27,source_file,source_file | reconnect attempt <n> failed,STATION_STATUS,source_file reconnect attempt NUM failed.
+28,temp_file,temp_file | temperature probe returned invalid value <n> C,SENSOR_FAULT,temp_file temperature probe returned invalid value NUM C.
+29,temp_file,"temp_file | temperature probe stuck , same value <n> C for <n> min",SENSOR_FAULT,"temp_file temperature probe stuck, same value NUM C for NUM min."

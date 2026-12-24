@@ -1,0 +1,76 @@
+approach,scenario,lines,correct_ok,correct_flagged,wrong_but_caught,silent_error,rejected,extra_llm_calls
+"Existing regex parser (answer key, not a candidate)",reordered readings,500,500,0,0,0,0,0
+"Existing regex parser (answer key, not a candidate)",reordered location fields,500,0,0,500,0,500,0
+"Existing regex parser (answer key, not a candidate)",missing reading field,500,500,0,0,0,0,0
+"Existing regex parser (answer key, not a candidate)",new station,500,500,0,0,0,0,0
+"Existing regex parser (answer key, not a candidate)",new message type,300,300,0,0,0,0,0
+"Existing regex parser (answer key, not a candidate)",malformed: cut off half-way,50,0,0,50,0,50,0
+"Existing regex parser (answer key, not a candidate)",malformed: level missing,50,0,0,50,0,50,0
+"Existing regex parser (answer key, not a candidate)",malformed: text instead of number,50,0,0,0,50,0,0
+"Existing regex parser (answer key, not a candidate)",malformed: double decimal point,50,0,0,0,50,0,0
+"Existing regex parser (answer key, not a candidate)",malformed: comma missing,50,50,0,0,0,0,0
+"Existing regex parser (answer key, not a candidate)",malformed: value blank,50,0,0,0,50,0,0
+"Existing regex parser (answer key, not a candidate)",malformed: impossible date,50,0,0,50,0,50,0
+"Existing regex parser (answer key, not a candidate)",malformed: two lines glued,50,0,0,0,50,0,0
+"Existing regex parser (answer key, not a candidate)",malformed: unit changed to F,50,0,0,0,50,0,0
+"Existing regex parser (answer key, not a candidate)",malformed: random characters,50,0,0,50,0,50,0
+A. Tokenizer + PEG + AST,reordered readings,500,500,0,0,0,0,0
+A. Tokenizer + PEG + AST,reordered location fields,500,500,0,0,0,0,0
+A. Tokenizer + PEG + AST,missing reading field,500,0,500,0,0,0,0
+A. Tokenizer + PEG + AST,new station,500,500,0,0,0,0,0
+A. Tokenizer + PEG + AST,new message type,300,0,300,0,0,0,0
+A. Tokenizer + PEG + AST,malformed: cut off half-way,50,0,0,50,0,50,0
+A. Tokenizer + PEG + AST,malformed: level missing,50,0,0,50,0,50,0
+A. Tokenizer + PEG + AST,malformed: text instead of number,50,0,0,50,0,50,0
+A. Tokenizer + PEG + AST,malformed: double decimal point,50,0,0,50,0,50,0
+A. Tokenizer + PEG + AST,malformed: comma missing,50,0,0,50,0,0,0
+A. Tokenizer + PEG + AST,malformed: value blank,50,0,0,50,0,50,0
+A. Tokenizer + PEG + AST,malformed: impossible date,50,0,0,50,0,50,0
+A. Tokenizer + PEG + AST,malformed: two lines glued,50,0,0,50,0,50,0
+A. Tokenizer + PEG + AST,malformed: unit changed to F,50,0,50,0,0,0,0
+A. Tokenizer + PEG + AST,malformed: random characters,50,0,0,50,0,50,0
+B. Lark grammar (LALR),reordered readings,500,500,0,0,0,0,0
+B. Lark grammar (LALR),reordered location fields,500,500,0,0,0,0,0
+B. Lark grammar (LALR),missing reading field,500,0,500,0,0,0,0
+B. Lark grammar (LALR),new station,500,500,0,0,0,0,0
+B. Lark grammar (LALR),new message type,300,0,300,0,0,0,0
+B. Lark grammar (LALR),malformed: cut off half-way,50,0,0,50,0,50,0
+B. Lark grammar (LALR),malformed: level missing,50,0,0,50,0,50,0
+B. Lark grammar (LALR),malformed: text instead of number,50,0,0,50,0,50,0
+B. Lark grammar (LALR),malformed: double decimal point,50,0,0,50,0,50,0
+B. Lark grammar (LALR),malformed: comma missing,50,0,0,50,0,50,0
+B. Lark grammar (LALR),malformed: value blank,50,0,0,50,0,50,0
+B. Lark grammar (LALR),malformed: impossible date,50,0,0,50,0,50,0
+B. Lark grammar (LALR),malformed: two lines glued,50,0,0,50,0,50,0
+B. Lark grammar (LALR),malformed: unit changed to F,50,0,50,0,0,0,0
+B. Lark grammar (LALR),malformed: random characters,50,0,0,50,0,50,0
+C. Template miner (Drain-style),reordered readings,500,0,500,0,0,0,0
+C. Template miner (Drain-style),reordered location fields,500,0,0,500,0,500,0
+C. Template miner (Drain-style),missing reading field,500,0,500,0,0,0,0
+C. Template miner (Drain-style),new station,500,500,0,0,0,0,0
+C. Template miner (Drain-style),new message type,300,0,300,0,0,0,0
+C. Template miner (Drain-style),malformed: cut off half-way,50,0,0,50,0,50,0
+C. Template miner (Drain-style),malformed: level missing,50,0,0,50,0,50,0
+C. Template miner (Drain-style),malformed: text instead of number,50,0,0,50,0,0,0
+C. Template miner (Drain-style),malformed: double decimal point,50,0,0,50,0,0,0
+C. Template miner (Drain-style),malformed: comma missing,50,0,50,0,0,0,0
+C. Template miner (Drain-style),malformed: value blank,50,0,0,50,0,0,0
+C. Template miner (Drain-style),malformed: impossible date,50,0,0,50,0,50,0
+C. Template miner (Drain-style),malformed: two lines glued,50,0,0,50,0,0,0
+C. Template miner (Drain-style),malformed: unit changed to F,50,0,0,50,0,0,0
+C. Template miner (Drain-style),malformed: random characters,50,0,0,50,0,50,0
+D. Exact types + local LLM schema,reordered readings,500,0,252,248,0,0,2
+D. Exact types + local LLM schema,reordered location fields,500,0,0,500,0,500,0
+D. Exact types + local LLM schema,missing reading field,500,0,500,0,0,0,5
+D. Exact types + local LLM schema,new station,500,266,0,0,234,0,0
+D. Exact types + local LLM schema,new message type,300,0,300,0,0,0,3
+D. Exact types + local LLM schema,malformed: cut off half-way,50,0,0,50,0,50,0
+D. Exact types + local LLM schema,malformed: level missing,50,0,0,50,0,50,0
+D. Exact types + local LLM schema,malformed: text instead of number,50,0,0,50,0,0,1
+D. Exact types + local LLM schema,malformed: double decimal point,50,0,0,50,0,0,39
+D. Exact types + local LLM schema,malformed: comma missing,50,0,50,0,0,0,1
+D. Exact types + local LLM schema,malformed: value blank,50,0,0,50,0,0,1
+D. Exact types + local LLM schema,malformed: impossible date,50,0,0,50,0,50,0
+D. Exact types + local LLM schema,malformed: two lines glued,50,0,0,50,0,0,50
+D. Exact types + local LLM schema,malformed: unit changed to F,50,0,0,50,0,0,1
+D. Exact types + local LLM schema,malformed: random characters,50,0,0,50,0,50,0

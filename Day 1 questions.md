@@ -35,7 +35,7 @@ Each of the 29 labels applies to a template. Template 24 covers all 12,045 `sour
 - **Template-level (agreed):** every line in template 24 gets READING. Simple, one label per template. The 15 bad lines are labelled READING, which is wrong for them.
 - **Row-level:** each line gets its own label. The 15 bad lines become SENSOR_FAULT, and the other 12,030 stay READING. This needs a rule, such as "value is outside the valid range". The rule already exists in Day 1 cleaning.
 
-Template-level is the working choice. The 15 lines are about 0.1% of template 24. Raise the question with the instructor.
+Template-level is the working choice. The 15 lines are about 0.1% of template 24. Whether those exceptional rows need a row-level override remains open.
 
 ## 5. Where does each question belong?
 
@@ -44,15 +44,13 @@ Template-level is the working choice. The 15 lines are about 0.1% of template 24
 
 ## 6. Other open points
 
-- Templates 8–11 (critical air pressure, about 1015 hPa): the value is ordinary, but the level is CRITICAL. Ask whether this is a known data issue.
-- Template 17 (high temperature 34–34.9 °C, WARNING): not in the WARNING list in `data/README.md:25`. Ask whether it should be WARNING.
-- Nothing is pushed. Commits `3195e58` and `765d0c4` are local on `day1-parse-and-clean`.
+- Templates 8–11 (critical air pressure, about 1015 hPa): the value is ordinary, but the level is CRITICAL. Confirm whether this is a known data issue.
+- Template 17 (high temperature 34–34.9 °C, WARNING): not in the WARNING list in `data/README.md:25`. Confirm whether this classification is intended.
 
-## 7. Questions for the instructor
+## 7. Open questions
 
-1. Are the 15 INFO lines with sentinel values a known issue, or should they be ERROR?
+1. Are the 15 INFO lines with sentinel values expected, or should they be ERROR?
 2. Should these 15 lines be labelled SENSOR_FAULT, or is a template-level label acceptable?
 3. Are templates 8–11 (CRITICAL at about 1015 hPa) a known data issue?
-4. Is template 17 meant to be a WARNING?
-5. Does the BM25/KMeans/Louvain requirement count toward Day 1 completion, and what does "register" mean?
-
+4. Is template 17 intended to be a WARNING?
+5. Is the BM25/KMeans/Louvain analysis part of the Day 1 deliverable, and what does "register" mean?

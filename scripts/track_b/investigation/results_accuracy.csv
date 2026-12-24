@@ -1,0 +1,6 @@
+approach,lines,cells,cells_wrong,lines_wrong,unmatched,flagged,message_types,grid_rows,grid_cells,grid_cells_wrong,learn_seconds,parse_seconds_median,llm_calls,wrong_columns
+"Existing regex parser (answer key, not a candidate)",24747,371205,0,0,0,0,0,12096,120960,0,0.0,0.86,0,{}
+A. Tokenizer + PEG + AST,24747,371205,0,0,0,0,29,12096,120960,0,3.06,3.08,0,{}
+B. Lark grammar (LALR),24747,371205,0,0,0,0,29,12096,120960,0,12.81,12.51,0,{}
+C. Template miner (Drain-style),24747,371205,0,0,0,0,25,12096,120960,0,1.43,1.39,0,{}
+D. Exact types + local LLM schema,24747,371205,24012,12006,0,0,29,12096,120960,12092,46.64,1.63,29,"{'temp_c': 12006, 'cloud_top_c': 12006}"

@@ -1,0 +1,8 @@
+method,ari_k4_mean,ari_k4_sd,ari_k9_mean,ari_k9_sd,nearest_type_has_same_label
+BM25 + SVD(10),0.072,0.122,0.221,0.014,0.724
+BM25 (no SVD),0.138,0.149,0.242,0.102,0.655
+nomic-embed-text,0.25,0.107,0.181,0.052,0.793
+nomic-embed-text + 'clustering:' prefix,0.149,0.08,0.106,0.015,0.724
+simple rule: group = log level,0.43,,,,
+simple rule: group = level + source,,,0.209,,
+always guess the commonest label,,,,,0.517
